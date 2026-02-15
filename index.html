@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Right Price Insurance — Wireframe v4</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;max-width:520px;margin:0 auto;color:#2C3E50;}
+
+/* TABS */
+.tabs{display:flex;background:#F8F9FA;border-bottom:2px solid #DEE2E6;position:sticky;top:0;z-index:10;overflow-x:auto;}
+.tab{flex:0 0 auto;padding:12px 14px;border:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:400;color:#7F8C8D;background:transparent;border-bottom:3px solid transparent;white-space:nowrap;}
+.tab.active{font-weight:700;color:#1B4F72;background:#fff;border-bottom-color:#2E86C1;}
+.tab-label{padding:8px 16px;background:#EBF5FB;text-align:center;}
+.badge{display:inline-block;padding:3px 10px;border-radius:16px;font-size:10px;font-weight:600;}
+.badge-p{background:rgba(27,79,114,0.1);color:#1B4F72;}
+.badge-w{background:rgba(255,255,255,0.2);color:#fff;}
+.badge-g{background:rgba(39,174,96,0.1);color:#27AE60;}
+.badge-new{background:#E74C3C;color:#fff;font-size:9px;padding:2px 8px;}
+.content{display:none;}
+.content.active{display:block;}
+.hidden{display:none;}
+
+/* Buttons */
+.btn{border:none;border-radius:8px;cursor:pointer;font-weight:600;font-family:inherit;display:inline-block;}
+.btn-primary{background:#27AE60;color:#fff;padding:13px 28px;font-size:16px;}
+.btn-primary:active{background:#219A52;}
+.btn-blue{background:#2E86C1;color:#fff;padding:13px 28px;font-size:16px;}
+.btn-outline{background:transparent;color:#1B4F72;border:2px solid #1B4F72;padding:10px 20px;font-size:14px;}
+.btn-sm{padding:9px 16px;font-size:13px;}
+.btn-full{width:100%;}
+.btn-orange{background:#E67E22;color:#fff;padding:13px 28px;font-size:16px;}
+.stars{color:#F39C12;font-size:15px;letter-spacing:1px;}
+
+/* Sections */
+.section{padding:32px 16px;text-align:center;}
+.section-gray{background:#F8F9FA;}
+.section-light{background:#EBF5FB;}
+.section h2{color:#1B4F72;margin-bottom:4px;font-size:19px;}
+.section .sub{color:#7F8C8D;margin-bottom:20px;font-size:13px;}
+.cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.card{flex:1 1 140px;max-width:200px;padding:14px 10px;border-radius:10px;border:1px solid #DEE2E6;text-align:center;background:#fff;}
+.card .ic{font-size:26px;margin-bottom:4px;}
+.card h3{color:#1B4F72;margin-bottom:3px;font-size:13px;}
+.card p{color:#7F8C8D;font-size:11px;line-height:1.4;}
+.divider{height:1px;background:#DEE2E6;}
+
+/* Form */
+.fg{margin-bottom:10px;text-align:left;}
+.fg label{font-size:12px;font-weight:600;display:block;margin-bottom:3px;color:#2C3E50;}
+.fi{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #DEE2E6;font-size:14px;font-family:inherit;background:#fff;color:#2C3E50;}
+.fi:focus{outline:none;border-color:#2E86C1;box-shadow:0 0 0 3px rgba(46,134,193,0.12);}
+.fi::placeholder{color:#B0B0B0;}
+.fi-ro{background:#F8F9FA;color:#95A5A6;}
+.fi-select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237F8C8D' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+
+/* NAV */
+.q-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid #DEE2E6;}
+.q-brand{display:flex;align-items:center;gap:6px;}
+.q-logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#27AE60,#2ECC71);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;}
+.q-nav-links{display:flex;gap:12px;font-size:12px;color:#7F8C8D;}
+
+/* HERO — UPDATED messaging */
+.q-hero{background:linear-gradient(135deg,#1a3a5c,#2471A3,#2E86C1);color:#fff;padding:36px 16px 40px;text-align:center;}
+.q-hero .tagline{font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:0.8;margin-bottom:8px;}
+.q-hero h1{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:8px;}
+.q-hero .desc{font-size:14px;opacity:0.9;max-width:420px;margin:0 auto 20px;line-height:1.5;}
+.zip-bar{display:flex;gap:8px;max-width:360px;margin:0 auto;}
+.zip-input{flex:1;padding:12px 14px;border-radius:10px;border:2px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.12);color:#fff;font-size:15px;font-family:inherit;}
+.zip-input::placeholder{color:rgba(255,255,255,0.6);}
+
+/* Trust bar — REPLACES carrier logos */
+.trust-strip{display:flex;justify-content:center;gap:16px;padding:14px 10px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:4px;font-size:11px;color:#555;font-weight:500;}
+.trust-icon{font-size:16px;}
+
+/* Steps */
+.steps-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.step-card{flex:1 1 120px;max-width:160px;text-align:center;padding:12px 8px;}
+.step-num{width:32px;height:32px;border-radius:50%;background:#2E86C1;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin:0 auto 6px;}
+.step-card h4{font-size:12px;color:#1B4F72;margin-bottom:2px;}
+.step-card p{font-size:10px;color:#7F8C8D;line-height:1.3;}
+
+/* Savings */
+.savings-box{background:linear-gradient(135deg,#D5F5E3,#ABEBC6);border-radius:12px;padding:16px;text-align:center;max-width:400px;margin:0 auto;}
+.savings-box .amount{font-size:38px;font-weight:800;color:#1B7A43;}
+.savings-box .label{font-size:13px;color:#1B7A43;}
+
+/* Trust footer */
+.trust-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:12px;font-size:11px;color:#7F8C8D;}
+.q-footer{background:#F8F9FA;padding:16px;text-align:center;border-top:1px solid #DEE2E6;}
+.q-footer .legal{font-size:9px;color:#95A5A6;line-height:1.6;max-width:480px;margin:0 auto;}
+
+/* ======================================== */
+/* FORM FLOW                                */
+/* ======================================== */
+.form-flow{max-width:440px;margin:0 auto;padding:16px;}
+.progress-bar{margin-bottom:14px;}
+.progress-header{display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px;}
+.progress-track{height:5px;background:#DEE2E6;border-radius:3px;}
+.progress-fill{height:100%;background:#27AE60;border-radius:3px;transition:width 0.3s;}
+.step-content h2{color:#1B4F72;margin-bottom:3px;font-size:18px;}
+.step-content .sub{color:#7F8C8D;margin-bottom:12px;font-size:12px;}
+
+/* Type grid */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.type-card{padding:12px 6px;border-radius:10px;text-align:center;cursor:pointer;border:2px solid #DEE2E6;background:#fff;transition:all 0.15s;}
+.type-card.selected{border-color:#27AE60;background:rgba(39,174,96,0.05);}
+.type-card .ic{font-size:22px;}
+.type-card .label{font-size:11px;font-weight:600;margin-top:1px;}
+.type-card .check{font-size:12px;color:#27AE60;}
+
+/* PATH CHOICE — CONCIERGE FIRST, BIGGER */
+.path-choice{display:flex;flex-direction:column;gap:12px;margin:12px 0;}
+.path-card{padding:16px;border-radius:12px;border:2px solid #DEE2E6;background:#fff;cursor:pointer;text-align:center;transition:all 0.15s;position:relative;}
+.path-card:active{transform:scale(0.98);}
+.path-card.featured{border-color:#2E86C1;background:linear-gradient(135deg,#EBF5FB,#FAFCFE);box-shadow:0 2px 12px rgba(46,134,193,0.15);}
+.path-card .path-icon{font-size:32px;margin-bottom:4px;}
+.path-card h3{font-size:15px;color:#1B4F72;margin-bottom:3px;}
+.path-card p{font-size:12px;color:#7F8C8D;line-height:1.4;}
+.path-card .path-badge{margin-top:6px;}
+.path-card .why{font-size:10px;color:#2E86C1;margin-top:6px;font-style:italic;}
+.path-ribbon{position:absolute;top:-1px;right:16px;background:#E74C3C;color:#fff;font-size:9px;font-weight:700;padding:3px 10px;border-radius:0 0 6px 6px;letter-spacing:0.5px;}
+
+/* Subtle separator between paths */
+.path-separator{display:flex;align-items:center;gap:10px;padding:0 20px;}
+.path-separator .line{flex:1;height:1px;background:#DEE2E6;}
+.path-separator .text{font-size:11px;color:#95A5A6;white-space:nowrap;}
+
+/* Detail blocks */
+.detail-block{padding:14px;border-radius:10px;background:#F0F8FF;margin-bottom:10px;text-align:left;}
+.detail-block h3{margin-bottom:8px;font-size:13px;color:#1B4F72;display:flex;align-items:center;gap:6px;}
+.carried{font-size:10px;color:#27AE60;background:#D5F5E3;padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:6px;}
+
+/* VIN */
+.vin-section{background:#F0FFF4;border:1px solid #A9DFBF;border-radius:10px;padding:12px;margin-bottom:10px;text-align:left;}
+.vin-section h4{font-size:12px;color:#1B7A43;margin-bottom:6px;display:flex;align-items:center;gap:4px;}
+.vin-input{font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:1px;}
+.vin-result{background:#D5F5E3;border-radius:8px;padding:10px;margin-top:8px;text-align:center;}
+.vin-result .vehicle{font-size:16px;font-weight:700;color:#1B7A43;}
+.vin-result .vsub{font-size:11px;color:#1B7A43;opacity:0.8;}
+.or-line{text-align:center;padding:8px 0;color:#B0B0B0;font-size:11px;position:relative;}
+.or-line::before,.or-line::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:#DEE2E6;}
+.or-line::before{left:0;}
+.or-line::after{right:0;}
+
+/* Calendar */
+.cal-row{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto;}
+.cal-day{flex:0 0 auto;width:54px;padding:8px 4px;border-radius:8px;text-align:center;border:1px solid #DEE2E6;background:#fff;cursor:pointer;font-size:11px;}
+.cal-day.selected{border-color:#2E86C1;background:#EBF5FB;font-weight:600;}
+.cal-day .dow{font-size:9px;color:#95A5A6;text-transform:uppercase;}
+.cal-day .date{font-size:14px;font-weight:600;color:#1B4F72;}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.time-slot{text-align:center;padding:8px 2px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid #DEE2E6;background:#fff;}
+.time-slot.selected{background:#2E86C1;color:#fff;border-color:#2E86C1;}
+.time-slot.gone{background:#F4F4F4;color:#C0C0C0;text-decoration:line-through;cursor:default;}
+
+/* Prep */
+.prep-item{display:flex;gap:8px;padding:8px;background:#fff;border-radius:8px;margin-bottom:4px;border:1px solid #DEE2E6;align-items:center;}
+.prep-item .prep-icon{font-size:18px;}
+.prep-item .prep-text{font-size:12px;line-height:1.3;}
+.prep-item .prep-text strong{display:block;font-size:12px;}
+.prep-item .prep-text span{font-size:10px;color:#7F8C8D;}
+
+/* Checkboxes */
+.cb-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;background:#F8F9FA;margin-bottom:4px;}
+.cb-row input[type="checkbox"]{width:16px;height:16px;accent-color:#2E86C1;flex-shrink:0;}
+.cb-row label{font-size:11px;font-weight:400;margin:0;}
+
+/* Confirm */
+.confirm-card{background:linear-gradient(135deg,#D5F5E3,#EAFAF1);border-radius:12px;padding:16px;text-align:center;margin-bottom:12px;}
+.confirm-icon{font-size:40px;margin-bottom:6px;}
+.confirm-card h2{font-size:18px;color:#1B7A43;margin-bottom:2px;}
+.confirm-card p{font-size:12px;color:#1B7A43;}
+.appt-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F4F4F4;font-size:12px;}
+.appt-row:last-child{border:none;}
+.appt-label{color:#7F8C8D;}
+.appt-value{font-weight:600;text-align:right;}
+.next-steps{background:#F0F8FF;border-radius:10px;padding:12px;text-align:left;margin-bottom:12px;}
+.next-steps h3{margin-bottom:6px;font-size:13px;color:#1B4F72;}
+.ns-item{display:flex;gap:6px;align-items:flex-start;margin-bottom:4px;}
+.ns-num{width:18px;height:18px;border-radius:50%;background:#2E86C1;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:9px;flex-shrink:0;}
+.ns-text{font-size:11px;line-height:1.3;}
+.btn-row{display:flex;gap:8px;margin-top:14px;}
+.btn-row .btn{flex:1;}
+
+/* Notes */
+.note{background:#EBF5FB;padding:10px;border-radius:8px;font-size:11px;line-height:1.5;margin-bottom:10px;border-left:3px solid #2E86C1;}
+.note-green{background:#EAFAF1;border-left-color:#27AE60;}
+.note-orange{background:#FEF9E7;border-left-color:#F39C12;}
+
+/* Team */
+.team-opt{display:flex;gap:8px;align-items:center;padding:10px;border-radius:8px;border:2px solid #DEE2E6;margin-bottom:6px;cursor:pointer;}
+.team-opt.selected{border-color:#2E86C1;background:#EBF5FB;}
+.team-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0;}
+.team-info h4{font-size:12px;margin-bottom:0;}
+.team-info p{font-size:10px;color:#7F8C8D;}
+
+/* Flood */
+.f-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:2px solid #3498DB;}
+.f-hero{background:linear-gradient(135deg,#154360,#1F618D,#2980B9);color:#fff;padding:28px 16px;}
+.f-content h1{font-size:22px;font-weight:800;margin:8px 0 8px;line-height:1.2;}
+.f-content p{font-size:13px;opacity:0.9;line-height:1.5;margin-bottom:10px;}
+.f-checks{display:flex;flex-direction:column;gap:4px;font-size:12px;}
+.faq{max-width:480px;margin:0 auto;text-align:left;}
+.faq-item{margin-bottom:8px;padding:12px;border-radius:8px;background:#EBF5FB;}
+.faq-item .q{font-weight:700;font-size:12px;color:#1B4F72;margin-bottom:2px;}
+.faq-item .a{font-size:11px;line-height:1.4;}
+.alert-box{background:#FDF2E9;border-left:4px solid #E67E22;padding:12px;border-radius:0 8px 8px 0;text-align:left;max-width:480px;margin:0 auto 14px;}
+.alert-box .title{font-weight:700;font-size:13px;color:#E67E22;margin-bottom:2px;}
+.alert-box p{font-size:11px;line-height:1.4;color:#7D6608;}
+/* Carrier strip — ONLY for flood pages */
+.carrier-strip{display:flex;justify-content:center;gap:16px;padding:14px;flex-wrap:wrap;}
+.carrier{width:50px;height:28px;border-radius:4px;background:#E8E8E8;display:flex;align-items:center;justify-content:center;font-size:8px;color:#999;font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab(0)">Home Page</button>
+  <button class="tab" onclick="showTab(1)">Quote Form</button>
+  <button class="tab" onclick="showTab(2)">Flood Page</button>
+</div>
+<div class="tab-label">
+  <span class="badge badge-p">WIREFRAME v4 — CORRECTED MESSAGING + CONCIERGE FIRST</span>
+  <p id="tab-desc" style="font-size:10px;color:#7F8C8D;margin:2px 0 0">therightpriceinsurance.com — honest messaging, concierge prioritized</p>
+</div>
+
+<!-- ============================================ -->
+<!-- TAB 0: HOME PAGE                            -->
+<!-- ============================================ -->
+<div class="content active" id="tab0">
+  <div class="q-nav">
+    <div class="q-brand">
+      <div class="q-logo">$</div>
+      <div>
+        <div style="font-weight:700;font-size:13px;color:#1B4F72">The Right Price Insurance</div>
+        <div style="font-size:9px;color:#7F8C8D">The right coverage. The right price.</div>
+      </div>
+    </div>
+    <div class="q-nav-links"><span>Auto</span><span>Home</span><span>Flood</span></div>
+  </div>
+
+  <!-- HERO — UPDATED: No "compare from multiple carriers" -->
+  <div class="q-hero">
+    <div class="tagline">Stop overpaying for insurance</div>
+    <h1>Get the Right Coverage<br>at the Right Price</h1>
+    <p class="desc">A licensed agent reviews your situation, finds every discount you qualify for, and makes sure you're properly covered — not oversold, not underinsured.</p>
+    <div class="zip-bar">
+      <input type="text" class="zip-input" placeholder="Enter your ZIP code" readonly>
+      <button class="btn btn-primary btn-sm" style="border-radius:10px;white-space:nowrap">Start →</button>
+    </div>
+    <p style="font-size:10px;opacity:0.6;margin-top:8px">Free • No obligation • No spam calls</p>
+  </div>
+
+  <!-- TRUST BAR — REPLACES carrier logos -->
+  <div style="background:#F8F9FA;padding:12px 16px;text-align:center">
+    <div class="trust-strip">
+      <div class="trust-item"><span class="trust-icon">🏆</span> 15+ Years Experience</div>
+      <div class="trust-item"><span class="trust-icon">👨‍👩‍👧‍👦</span> 2,000+ Families Helped</div>
+      <div class="trust-item"><span class="trust-icon">⭐</span> 4.9/5 Rating</div>
+      <div class="trust-item"><span class="trust-icon">📋</span> Licensed in 4 States</div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS — Updated language -->
+  <div class="section">
+    <h2>How It Works</h2>
+    <p class="sub">Your personalized quote in 3 simple steps</p>
+    <div class="steps-row">
+      <div class="step-card"><div class="step-num">1</div><h4>Tell Us What You Need</h4><p>Answer a few questions or schedule a call with an agent.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h4>We Find Every Discount</h4><p>Your agent reviews your situation and builds the best rate possible.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h4>Save Money</h4><p>Get your personalized quote — no pressure, no spam.</p></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="savings-box">
+      <div class="amount">$587</div>
+      <div class="label">Average annual savings when customers review their coverage with us</div>
+    </div>
+  </div>
+
+  <!-- TWO PATHS — CONCIERGE FIRST, BIGGER -->
+  <div class="section section-gray">
+    <h2>Two Ways to Get Started</h2>
+    <p class="sub">Choose what works best for you</p>
+
+    <!-- CONCIERGE — PRIMARY, FEATURED -->
+    <div style="padding:20px;background:#fff;border-radius:14px;border:2px solid #2E86C1;text-align:center;margin-bottom:12px;position:relative;box-shadow:0 2px 12px rgba(46,134,193,0.12)">
+      <div class="path-ribbon">RECOMMENDED</div>
+      <div style="font-size:36px;margin-bottom:6px">📞</div>
+      <h3 style="font-size:17px;color:#1B4F72;margin-bottom:4px">Talk to a Licensed Agent</h3>
+      <p style="font-size:13px;color:#555;line-height:1.5;margin-bottom:6px">Schedule a free, no-pressure consultation. Pick a time that works for you and we'll call — prepared and ready to help.</p>
+      <p style="font-size:11px;color:#2E86C1;margin-bottom:12px;font-style:italic">We'll even help you prepare so the call is quick and productive</p>
+      <button class="btn btn-blue btn-full" style="font-size:15px;padding:14px">Schedule My Free Consultation →</button>
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:10px;font-size:10px;color:#7F8C8D">
+        <span>⏱️ ~15 min call</span>
+        <span>📅 Pick your time</span>
+        <span>🚫 No pressure</span>
+      </div>
+    </div>
+
+    <div class="path-separator"><div class="line"></div><div class="text">or if you prefer</div><div class="line"></div></div>
+
+    <!-- ONLINE FORM — SECONDARY, SMALLER -->
+    <div style="padding:14px;background:#fff;border-radius:10px;border:1px solid #DEE2E6;text-align:center;margin-top:12px">
+      <div style="font-size:24px;margin-bottom:4px">⚡</div>
+      <h3 style="font-size:14px;color:#1B4F72;margin-bottom:2px">Submit Your Info Online</h3>
+      <p style="font-size:11px;color:#7F8C8D;line-height:1.4;margin-bottom:8px">Ready to go? Fill out a quick form and we'll call you with your personalized quote.</p>
+      <button class="btn btn-primary btn-sm" style="width:100%;font-size:13px;padding:10px">Start My Online Quote →</button>
+      <p style="font-size:10px;color:#95A5A6;margin-top:4px">Takes about 2 minutes</p>
+    </div>
+  </div>
+
+  <!-- INSURANCE TYPES -->
+  <div class="section">
+    <h2>What We Help With</h2>
+    <p class="sub">Coverage tailored to your life</p>
+    <div class="cards">
+      <div class="card"><div class="ic">🚗</div><h3>Auto</h3><p>Every discount found. Every driver covered right.</p></div>
+      <div class="card"><div class="ic">🏠</div><h3>Home</h3><p>Protect your biggest investment at the best rate.</p></div>
+      <div class="card"><div class="ic">🌊</div><h3>Flood</h3><p>We compare NFIP + private carriers for the best flood rate.</p></div>
+    </div>
+    <div class="cards" style="margin-top:8px">
+      <div class="card"><div class="ic">📦</div><h3>Bundle</h3><p>Auto + home together = biggest discounts.</p></div>
+      <div class="card"><div class="ic">❤️</div><h3>Life</h3><p>Affordable plans starting under $20/month.</p></div>
+      <div class="card"><div class="ic">💼</div><h3>Business</h3><p>GL, property, workers comp, commercial auto.</p></div>
+    </div>
+    <p style="font-size:10px;color:#95A5A6;margin-top:10px">Note: Flood insurance quotes include comparison across multiple carriers through our brokerage department.</p>
+  </div>
+
+  <!-- WHY US — Updated: no multi-carrier claims -->
+  <div class="section section-light">
+    <h2>Why Work With Us?</h2>
+    <p class="sub">What makes us different from the 1-800 numbers and online quote mills</p>
+    <div class="cards">
+      <div class="card"><div class="ic">🚫📞</div><h3>No Spam Calls</h3><p>Your info is never sold. You'll work with one agent — that's it.</p></div>
+      <div class="card"><div class="ic">🔍</div><h3>Every Discount Found</h3><p>We dig into your situation to find savings most people miss — bundling, loyalty, safety features, and more.</p></div>
+      <div class="card"><div class="ic">🤝</div><h3>A Real Person</h3><p>Not a chatbot. Not a call center. A licensed agent who knows your name and your coverage.</p></div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="section">
+    <h2>What People Are Saying</h2>
+    <div class="cards" style="margin-top:10px">
+      <div style="flex:1 1 150px;max-width:200px;padding:12px;border-radius:8px;background:#F8F9FA;text-align:left">
+        <span class="stars">★★★★★</span>
+        <p style="font-size:11px;line-height:1.4;margin:6px 0 3px">"Same coverage, $68/month less. And they actually explained what I was buying."</p>
+        <div style="font-size:10px;font-weight:600;color:#1B4F72">— Sarah M., WI</div>
+      </div>
+      <div style="flex:1 1 150px;max-width:200px;padding:12px;border-radius:8px;background:#F8F9FA;text-align:left">
+        <span class="stars">★★★★★</span>
+        <p style="font-size:11px;line-height:1.4;margin:6px 0 3px">"One call, no pressure. Saved $400 on my bundle. Should've done this years ago."</p>
+        <div style="font-size:10px;font-weight:600;color:#1B4F72">— Tom R., MI</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM CTA — Concierge primary here too -->
+  <div style="background:linear-gradient(135deg,#1a3a5c,#2E86C1);color:#fff;padding:28px 16px;text-align:center">
+    <h2 style="color:#fff;font-size:20px;margin-bottom:6px">Ready to Find Out If You're Overpaying?</h2>
+    <p style="font-size:13px;opacity:0.85;margin-bottom:14px">Free. No obligation. No spam. Just honest answers.</p>
+    <button class="btn btn-blue" style="font-size:15px;padding:14px 28px;margin-bottom:8px;width:100%;max-width:340px">Schedule My Free Consultation →</button>
+    <br>
+    <button class="btn btn-sm" style="background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.3);padding:8px 16px;font-size:11px;border-radius:6px;margin-top:4px">Or start your online quote →</button>
+  </div>
+
+  <div class="trust-row" style="background:#F8F9FA;padding:12px"><span>🔒 256-bit SSL</span><span>📋 Licensed & Insured</span><span>🚫 No Spam</span><span>⭐ 4.9/5</span></div>
+  <div class="q-footer"><div class="legal">TheRightPriceInsurance.com connects consumers with licensed insurance agents for personalized coverage review and quotes. Your information is kept confidential and is never sold to third-party lead aggregators. Licensed in WI, MI, TX, FL. © 2026 The Right Price Insurance. <a href="#" style="color:#95A5A6">Privacy</a> · <a href="#" style="color:#95A5A6">Terms</a></div></div>
+</div>
+
+<!-- ============================================ -->
+<!-- TAB 1: QUOTE FORM FLOW                      -->
+<!-- ============================================ -->
+<div class="content" id="tab1">
+<div class="form-flow">
+  <div style="text-align:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #DEE2E6">
+    <div style="font-weight:700;font-size:14px;color:#1B4F72">The Right Price Insurance</div>
+    <div style="font-size:10px;color:#7F8C8D">Your free, personalized quote</div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-header">
+      <span id="step-label" style="font-weight:600;color:#1B4F72">Step 1 of 7</span>
+      <span id="step-pct" style="color:#7F8C8D">14%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="pf" style="width:14%"></div></div>
+  </div>
+
+  <!-- STEP 1: Insurance Type -->
+  <div class="step-content" id="s1">
+    <h2>What do you need help with?</h2>
+    <p class="sub">Select all that apply — bundling can save you more.</p>
+    <div class="type-grid">
+      <div class="type-card selected" onclick="this.classList.toggle('selected')"><div class="ic">🚗</div><div class="label">Auto</div><div class="check">✓</div></div>
+      <div class="type-card selected" onclick="this.classList.toggle('selected')"><div class="ic">🏠</div><div class="label">Home</div><div class="check">✓</div></div>
+      <div class="type-card" onclick="this.classList.toggle('selected')"><div class="ic">🏢</div><div class="label">Renters</div></div>
+      <div class="type-card" onclick="this.classList.toggle('selected')"><div class="ic">❤️</div><div class="label">Life</div></div>
+      <div class="type-card selected" onclick="this.classList.toggle('selected')"><div class="ic">🌊</div><div class="label">Flood</div><div class="check">✓</div></div>
+      <div class="type-card" onclick="this.classList.toggle('selected')"><div class="ic">💼</div><div class="label">Business</div></div>
+    </div>
+    <div class="note-green note" style="margin-top:10px"><strong>💰 Bundle detected:</strong> Auto + Home selected — you may qualify for up to 25% off!</div>
+  </div>
+
+  <!-- STEP 2: PATH CHOICE — CONCIERGE FIRST & BIGGER -->
+  <div class="step-content hidden" id="s2">
+    <h2>How would you like to proceed?</h2>
+    <p class="sub">Both are free. Choose what's most comfortable for you.</p>
+
+    <div class="path-choice">
+      <!-- CONCIERGE — FIRST, FEATURED -->
+      <div class="path-card featured" onclick="choosePath('concierge')">
+        <div class="path-ribbon">MOST POPULAR</div>
+        <div class="path-icon">📞</div>
+        <h3>Schedule a Personal Consultation</h3>
+        <p>Pick a time, and a licensed agent calls you. We'll send you a short prep list so the call is fast and productive.</p>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:8px;font-size:10px;color:#2E86C1">
+          <span>⏱️ ~15 min</span><span>📅 You pick the time</span><span>🚫 No pressure</span>
+        </div>
+        <div class="path-badge"><span class="badge badge-p">Recommended — talk to a real person</span></div>
+      </div>
+
+      <div class="path-separator"><div class="line"></div><div class="text">or if you prefer to do it yourself</div><div class="line"></div></div>
+
+      <!-- ONLINE — SECONDARY -->
+      <div class="path-card" onclick="choosePath('online')">
+        <div class="path-icon">⚡</div>
+        <h3>Fill Out the Quote Form Now</h3>
+        <p>Enter your details and we'll call you with a personalized quote. Takes about 2 minutes.</p>
+        <div class="path-badge"><span class="badge badge-g">Quick & Easy</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: SHARED INFO (same for both paths initially for online) -->
+  <div class="step-content hidden" id="s3">
+    <h2>Your Information</h2>
+    <p class="sub">Asked once — carries into all your quotes automatically.</p>
+    <div class="fg"><label>First Name *</label><input class="fi" placeholder="John"></div>
+    <div class="fg"><label>Last Name *</label><input class="fi" placeholder="Smith"></div>
+    <div class="fg"><label>Date of Birth *</label><input class="fi" type="date"></div>
+    <div class="fg"><label>Email *</label><input class="fi" type="email" placeholder="john@email.com"></div>
+    <div class="fg"><label>Phone *</label><input class="fi" type="tel" placeholder="(555) 234-5678"></div>
+    <div class="fg"><label>Street Address *</label><input class="fi" placeholder="123 Main St"></div>
+    <div style="display:flex;gap:8px">
+      <div class="fg" style="flex:2"><label>City *</label><input class="fi" placeholder="Madison"></div>
+      <div class="fg" style="flex:1"><label>State</label><input class="fi fi-ro" value="WI" readonly></div>
+      <div class="fg" style="flex:1"><label>ZIP</label><input class="fi fi-ro" value="53703" readonly></div>
+    </div>
+    <div class="fg"><label>Marital Status *</label><select class="fi fi-select"><option>Select...</option><option selected>Married</option><option>Single</option><option>Domestic Partner</option><option>Divorced</option><option>Widowed</option></select></div>
+    <div class="fg"><label>Own or Rent Home *</label><select class="fi fi-select"><option>Select...</option><option selected>Own</option><option>Rent</option></select></div>
+    <div class="fg"><label>Number in Household</label><select class="fi fi-select"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+    <div class="note-green note"><strong>Married selected →</strong> Spouse info needed:</div>
+    <div class="fg"><label>Spouse Name</label><input class="fi" placeholder="Jane Smith"></div>
+    <div class="fg"><label>Spouse Date of Birth</label><input class="fi" type="date"></div>
+    <p style="font-size:10px;color:#27AE60;text-align:center">✓ Carries to Auto (driver), Home (co-insured), Life (beneficiary)</p>
+    <div class="fg" style="margin-top:8px"><label>Preferred Contact Time *</label>
+      <div style="display:flex;gap:6px">
+        <div style="flex:1;padding:8px;border-radius:8px;text-align:center;border:2px solid #DEE2E6;font-size:12px;cursor:pointer" onclick="pickT(this)">Morning</div>
+        <div style="flex:1;padding:8px;border-radius:8px;text-align:center;border:2px solid #2E86C1;background:rgba(46,134,193,0.06);font-weight:600;color:#2E86C1;font-size:12px;cursor:pointer" onclick="pickT(this)">Afternoon</div>
+        <div style="flex:1;padding:8px;border-radius:8px;text-align:center;border:2px solid #DEE2E6;font-size:12px;cursor:pointer" onclick="pickT(this)">Evening</div>
+      </div>
+    </div>
+    <div style="padding:8px;background:#F0FFF4;border-radius:8px;font-size:10px;color:#1B7A43;text-align:center;margin-top:6px">🔒 Your info goes to one licensed agent. Never sold to third parties.</div>
+  </div>
+
+  <!-- STEP 4: AUTO (with VIN) -->
+  <div class="step-content hidden" id="s4">
+    <h2>🚗 Auto Details</h2>
+    <p class="sub">Personal info already captured — just need vehicle specifics.</p>
+    <div class="carried">✓ Name, DOB, address, marital status, spouse — all carried</div>
+    <div class="vin-section">
+      <h4>🔑 Have your VIN? Enter it to auto-fill!</h4>
+      <input class="fi vin-input" placeholder="e.g. 1HGCM82633A004352" maxlength="17" style="margin-bottom:6px">
+      <button class="btn btn-sm btn-primary" style="width:100%;padding:8px;font-size:12px">Decode VIN →</button>
+      <div class="vin-result">
+        <div class="vehicle">2021 Honda Accord EX-L</div>
+        <div class="vsub">Sedan • 1.5L Turbo 4-Cyl • FWD</div>
+        <div style="font-size:10px;color:#1B7A43;margin-top:4px">✅ Auto-filled from NHTSA — free, instant</div>
+      </div>
+    </div>
+    <div class="or-line">or select manually</div>
+    <div class="detail-block">
+      <h3>Vehicle 1</h3>
+      <div style="display:flex;gap:6px">
+        <div class="fg" style="flex:1"><label>Year *</label><select class="fi fi-select"><option>2021</option></select></div>
+        <div class="fg" style="flex:1"><label>Make *</label><select class="fi fi-select"><option>Honda</option></select></div>
+        <div class="fg" style="flex:1"><label>Model *</label><select class="fi fi-select"><option>Accord</option></select></div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <div class="fg" style="flex:1"><label>Use</label><select class="fi fi-select"><option>Commute</option></select></div>
+        <div class="fg" style="flex:1"><label>Miles/yr</label><select class="fi fi-select"><option>10-15k</option></select></div>
+      </div>
+    </div>
+    <button class="btn btn-sm btn-outline" style="width:100%;margin-bottom:10px;font-size:11px;padding:8px">+ Add Another Vehicle</button>
+    <div class="detail-block">
+      <h3>👤 Drivers</h3>
+      <div class="carried">✓ You + Spouse auto-added</div>
+      <div style="font-size:12px;line-height:1.5"><strong>Driver 1:</strong> John Smith ✅<br><strong>Driver 2:</strong> Jane Smith (Spouse) ✅</div>
+      <button class="btn btn-sm btn-outline" style="width:100%;font-size:10px;padding:6px;margin-top:6px">+ Add Driver</button>
+    </div>
+    <div class="fg"><label>Accidents / violations (3 yrs)? *</label><select class="fi fi-select"><option>None</option><option>1 Ticket</option><option>At-Fault Accident</option><option>DUI</option></select></div>
+    <div class="fg"><label>Current Auto Insurer *</label><select class="fi fi-select"><option>Select...</option><option>State Farm</option><option>GEICO</option><option>Progressive</option><option>Allstate</option><option>AmFam</option><option>Other</option><option>None</option></select></div>
+    <div class="fg"><label>Policy Expiration</label><input class="fi" type="date"></div>
+    <div class="fg"><label>Coverage Level</label><select class="fi fi-select"><option>Full Coverage</option><option>Liability Only</option><option>Not Sure</option></select></div>
+  </div>
+
+  <!-- STEP 5: HOME -->
+  <div class="step-content hidden" id="s5">
+    <h2>🏠 Home Details</h2>
+    <p class="sub">Address and spouse already captured.</p>
+    <div class="carried">✓ Address: 123 Main St, Madison WI • Co-insured: Jane Smith</div>
+    <div style="display:flex;gap:6px">
+      <div class="fg" style="flex:1"><label>Year Built *</label><select class="fi fi-select"><option>2005</option></select></div>
+      <div class="fg" style="flex:1"><label>Sq Ft *</label><select class="fi fi-select"><option>2000-2500</option></select></div>
+    </div>
+    <div class="fg"><label>Home Type *</label><select class="fi fi-select"><option>Single Family</option></select></div>
+    <div style="display:flex;gap:6px">
+      <div class="fg" style="flex:1"><label>Stories</label><select class="fi fi-select"><option>2</option></select></div>
+      <div class="fg" style="flex:1"><label>Basement *</label><select class="fi fi-select"><option>Full Finished</option></select></div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <div class="fg" style="flex:1"><label>Roof Type</label><select class="fi fi-select"><option>Asphalt</option></select></div>
+      <div class="fg" style="flex:1"><label>Roof Age</label><select class="fi fi-select"><option>5-10 yrs</option></select></div>
+    </div>
+    <div class="fg"><label>Heating</label><select class="fi fi-select"><option>Forced Air</option></select></div>
+    <div class="fg"><label>Safety Features</label>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">
+        <div class="cb-row"><input type="checkbox" checked><label>Smoke Detectors</label></div>
+        <div class="cb-row"><input type="checkbox" checked><label>Deadbolts</label></div>
+        <div class="cb-row"><input type="checkbox"><label>Security System</label></div>
+      </div>
+    </div>
+    <div class="fg"><label>Current Home Insurer *</label><select class="fi fi-select"><option>None / New Buyer</option></select></div>
+    <div class="fg"><label>Claims (5 yrs)?</label><select class="fi fi-select"><option>None</option></select></div>
+    <div class="note">➡️ Next: Flood — most fields auto-carry from this section!</div>
+  </div>
+
+  <!-- STEP 6: FLOOD -->
+  <div class="step-content hidden" id="s6">
+    <h2>🌊 Flood Details</h2>
+    <p class="sub">Most info carried from Home — only flood-specific questions remain.</p>
+    <div class="carried">✓ From Home: Address, Year Built (2005), 2000-2500 sqft, Single Family, 2 Stories, Finished Basement</div>
+    <div class="note-green note"><strong>6 fields auto-carried!</strong> Only 6 new questions below.</div>
+    <div class="fg"><label>Flood Zone Awareness *</label><select class="fi fi-select"><option>Select...</option><option>High-risk zone</option><option>Moderate zone</option><option>Not in a flood zone</option><option>Not sure</option></select></div>
+    <div class="fg"><label>Elevation Certificate?</label><select class="fi fi-select"><option>Select...</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+    <div class="fg"><label>Foundation Type</label><select class="fi fi-select"><option>Basement (from Home)</option><option>Slab</option><option>Raised</option></select></div>
+    <div class="fg"><label>Previous Flood Claims? *</label><select class="fi fi-select"><option>None</option><option>1</option><option>2+</option></select></div>
+    <div class="fg"><label>Current Flood Insurance? *</label><select class="fi fi-select"><option>Select...</option><option>Yes (NFIP)</option><option>Yes (Private)</option><option>No</option></select></div>
+    <div class="fg"><label>Required by Lender?</label><select class="fi fi-select"><option>Select...</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+    <div class="cb-row" style="margin-top:8px;background:#FEF9E7;border:1px solid #F9E79F">
+      <input type="checkbox" checked>
+      <label style="font-size:10px">I agree to receive calls, texts, and emails regarding my quote request. I can opt out at any time.</label>
+    </div>
+  </div>
+
+  <!-- STEP 7: ONLINE CONFIRMATION -->
+  <div class="step-content hidden" id="s7" style="text-align:center">
+    <div class="confirm-card">
+      <div class="confirm-icon">✅</div>
+      <h2>You're All Set, John!</h2>
+      <p>We're reviewing your info for Auto + Home + Flood now.</p>
+    </div>
+    <div class="next-steps">
+      <h3>What happens next?</h3>
+      <div class="ns-item"><div class="ns-num">1</div><div class="ns-text">Your agent reviews your info and finds every available discount</div></div>
+      <div class="ns-item"><div class="ns-num">2</div><div class="ns-text">We call this afternoon with your personalized quote options</div></div>
+      <div class="ns-item"><div class="ns-num">3</div><div class="ns-text">We walk through coverage so you understand exactly what you're getting</div></div>
+      <div class="ns-item"><div class="ns-num">4</div><div class="ns-text">Happy? We can start your policy right on the call</div></div>
+    </div>
+    <div style="background:#F0FFF4;border-radius:8px;padding:10px;font-size:11px;color:#1B7A43;margin-bottom:8px">
+      <strong>📞 Expect a call this afternoon</strong><br>From a licensed agent with your quotes ready
+    </div>
+    <div style="background:#FEF9E7;border-radius:8px;padding:10px;font-size:10px;color:#7D6608">
+      📧 Confirmation sent to <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4f252027210f2a222e2623612c2022">[email&#160;protected]</a><br>
+      🔔 Brittney notified (Auto+Home) • Kevin notified (Flood)
+    </div>
+  </div>
+
+  <!-- CONCIERGE A: BOOKING -->
+  <div class="step-content hidden" id="sCA" style="text-align:left">
+    <h2>📞 Pick Your Time</h2>
+    <p class="sub">Select a day and time — we'll call you.</p>
+    <label style="font-size:12px;font-weight:600;margin-bottom:6px;display:block">Select a day</label>
+    <div class="cal-row">
+      <div class="cal-day"><div class="dow">Mon</div><div class="date">16</div></div>
+      <div class="cal-day selected"><div class="dow">Tue</div><div class="date">17</div></div>
+      <div class="cal-day"><div class="dow">Wed</div><div class="date">18</div></div>
+      <div class="cal-day"><div class="dow">Thu</div><div class="date">19</div></div>
+      <div class="cal-day"><div class="dow">Fri</div><div class="date">20</div></div>
+    </div>
+    <label style="font-size:12px;font-weight:600;margin-bottom:6px;display:block">Available — Tue, Feb 17</label>
+    <div class="time-grid">
+      <div class="time-slot">9:00</div><div class="time-slot selected">9:30</div><div class="time-slot">10:00</div>
+      <div class="time-slot gone">10:30</div><div class="time-slot">11:00</div><div class="time-slot">11:30</div>
+      <div class="time-slot">1:00</div><div class="time-slot">1:30</div><div class="time-slot">2:00</div>
+      <div class="time-slot">2:30</div><div class="time-slot">3:00</div><div class="time-slot">4:00</div>
+    </div>
+    <label style="font-size:12px;font-weight:600;margin:10px 0 6px;display:block">Who should call you?</label>
+    <div class="team-opt selected"><div class="team-av" style="background:#2E86C1">?</div><div class="team-info"><h4>Next Available Agent</h4><p>We'll match you with the right person</p></div></div>
+    <div class="team-opt"><div class="team-av" style="background:#1B4F72">K</div><div class="team-info"><h4>Kevin</h4><p>Agency Owner • Flood & specialty</p></div></div>
+    <div class="team-opt"><div class="team-av" style="background:#E74C3C">B</div><div class="team-info"><h4>Brittney</h4><p>Auto, home & bundles</p></div></div>
+    <div class="fg" style="margin-top:10px"><label>Your Name *</label><input class="fi" placeholder="John Smith"></div>
+    <div class="fg"><label>Phone *</label><input class="fi" type="tel" placeholder="(555) 234-5678"></div>
+    <div class="fg"><label>Email *</label><input class="fi" type="email" placeholder="john@email.com"></div>
+  </div>
+
+  <!-- CONCIERGE B: PREP -->
+  <div class="step-content hidden" id="sCB" style="text-align:left">
+    <h2>Help Us Prepare</h2>
+    <p class="sub">Optional — but the more we know, the faster your call goes.</p>
+    <label style="font-size:13px;font-weight:700;color:#1B4F72;margin-bottom:8px;display:block">📋 Have these ready for the call:</label>
+    <div class="prep-item"><div class="prep-icon">🪪</div><div class="prep-text"><strong>Driver's License</strong><span>For each driver</span></div></div>
+    <div class="prep-item"><div class="prep-icon">📄</div><div class="prep-text"><strong>Current Insurance Dec Page</strong><span>Check email or your insurance app</span></div></div>
+    <div class="prep-item"><div class="prep-icon">🚗</div><div class="prep-text"><strong>Vehicle VINs</strong><span>On registration or inside door frame</span></div></div>
+    <div class="prep-item"><div class="prep-icon">🏠</div><div class="prep-text"><strong>Home Details</strong><span>Year built, sq ft, roof age</span></div></div>
+    <div style="height:1px;background:#DEE2E6;margin:12px 0"></div>
+    <label style="font-size:13px;font-weight:700;color:#1B4F72;margin-bottom:8px;display:block">📝 Quick questions (all optional):</label>
+    <div class="fg"><label>How many vehicles?</label><select class="fi fi-select"><option>1</option><option selected>2</option><option>3</option><option>4+</option></select></div>
+    <div class="fg"><label>How many drivers?</label><select class="fi fi-select"><option>1</option><option selected>2</option><option>3</option></select></div>
+    <div class="fg"><label>Current auto insurer?</label><select class="fi fi-select"><option>Select...</option><option selected>GEICO</option><option>State Farm</option><option>Progressive</option><option>Other</option></select></div>
+    <div class="fg"><label>Policy expiration?</label><select class="fi fi-select"><option>Within 30 days</option><option selected>1-3 months</option><option>3-6 months</option><option>Not sure</option></select></div>
+    <div class="fg"><label>Have homeowners insurance?</label><select class="fi fi-select"><option>Yes</option><option selected>No — new buyer</option></select></div>
+    <div class="fg"><label>Accidents/tickets (3 yrs)?</label><select class="fi fi-select"><option selected>None</option><option>1 ticket</option><option>1 accident</option><option>Prefer to discuss</option></select></div>
+    <label style="font-size:12px;font-weight:600;margin:8px 0 4px;display:block">What matters most to you?</label>
+    <div class="cb-row"><input type="checkbox" checked><label>Getting the lowest price</label></div>
+    <div class="cb-row"><input type="checkbox" checked><label>Making sure I have enough coverage</label></div>
+    <div class="cb-row"><input type="checkbox"><label>Bundling for a discount</label></div>
+    <div class="cb-row"><input type="checkbox"><label>Finding an agent I trust long-term</label></div>
+    <div class="cb-row"><input type="checkbox"><label>Understanding what I'm paying for</label></div>
+    <div class="fg" style="margin-top:6px"><label>Anything else?</label><textarea class="fi" rows="2" placeholder="e.g. 'Closing on new home March 15'" style="resize:vertical"></textarea></div>
+    <div class="cb-row" style="background:#FEF9E7;border:1px solid #F9E79F;margin-top:4px"><input type="checkbox" checked><label style="font-size:10px">I agree to receive calls, texts, and emails regarding my quote request.</label></div>
+  </div>
+
+  <!-- CONCIERGE C: CONFIRMATION -->
+  <div class="step-content hidden" id="sCC" style="text-align:center">
+    <div class="confirm-card">
+      <div class="confirm-icon">📅</div>
+      <h2>You're All Set, John!</h2>
+      <p>Your consultation is booked.</p>
+    </div>
+    <div style="background:#fff;border-radius:10px;padding:12px;border:1px solid #DEE2E6;margin-bottom:10px;text-align:left">
+      <div class="appt-row"><span class="appt-label">Date</span><span class="appt-value">Tue, Feb 17, 2026</span></div>
+      <div class="appt-row"><span class="appt-label">Time</span><span class="appt-value">9:30 AM Central</span></div>
+      <div class="appt-row"><span class="appt-label">Agent</span><span class="appt-value">Brittney</span></div>
+      <div class="appt-row"><span class="appt-label">Phone</span><span class="appt-value">(555) 234-5678</span></div>
+      <div class="appt-row"><span class="appt-label">Topics</span><span class="appt-value">Auto + Home + Flood</span></div>
+      <div class="appt-row"><span class="appt-label">Duration</span><span class="appt-value">~15-20 min</span></div>
+    </div>
+    <div style="background:#EBF5FB;border-radius:8px;padding:10px;font-size:11px;text-align:center;margin-bottom:8px;line-height:1.6">
+      📧 Confirmation email sent<br>📱 Reminder text 1 hour before<br>📞 Brittney calls at 9:30 AM Tuesday
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <button class="btn btn-sm btn-outline" style="flex:1;border-radius:8px;font-size:11px;padding:8px">📅 Add to Calendar</button>
+      <button class="btn btn-sm btn-outline" style="flex:1;border-radius:8px;font-size:11px;padding:8px">🔄 Reschedule</button>
+    </div>
+    <div style="background:#F8F9FA;border-radius:8px;padding:10px;display:flex;gap:8px;align-items:center;text-align:left">
+      <div class="team-av" style="background:#E74C3C;width:36px;height:36px;font-size:14px">B</div>
+      <div><div style="font-weight:600;font-size:12px">Brittney is reviewing your info</div><div style="font-size:10px;color:#7F8C8D">She'll have quotes ready when she calls</div></div>
+    </div>
+  </div>
+
+  <div class="btn-row" id="nav-buttons">
+    <button class="btn btn-primary btn-full" onclick="nextStep()">Continue →</button>
+  </div>
+</div>
+</div>
+
+<!-- ============================================ -->
+<!-- TAB 2: FLOOD — KEEPS comparison messaging   -->
+<!-- ============================================ -->
+<div class="content" id="tab2">
+  <div class="f-nav">
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="font-size:20px">🌊</span>
+      <div><div style="font-weight:700;font-size:13px;color:#1B4F72">WisconsinFloodQuote.com</div><div style="font-size:9px;color:#7F8C8D">Compare Flood Insurance Rates</div></div>
+    </div>
+    <span style="font-weight:700;font-size:12px;color:#1B4F72">📞 (555) 123-4567</span>
+  </div>
+
+  <div class="f-hero">
+    <span class="badge badge-w">Wisconsin Flood Insurance</span>
+    <div class="f-content">
+      <!-- FLOOD CAN say "compare" — it's true through brokerage -->
+      <h1>Compare Flood Insurance Rates From Multiple Carriers</h1>
+      <p>Your homeowners does NOT cover floods. We compare NFIP and private flood carriers to find your best rate.</p>
+      <div class="f-checks">
+        <div>✓ We compare NFIP + private flood carriers</div>
+        <div>✓ Free, no-obligation quote</div>
+        <div>✓ Your info is never sold</div>
+        <div>✓ One agent, one call — no spam</div>
+      </div>
+    </div>
+
+    <!-- TWO PATHS — Concierge first on flood too -->
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:140px;background:#fff;border-radius:10px;padding:14px;text-align:center;color:#2C3E50;border:2px solid rgba(255,255,255,0.3)">
+        <div style="font-size:24px">📞</div>
+        <div style="font-weight:700;font-size:13px;color:#1B4F72;margin:2px 0">Talk to a Flood Expert</div>
+        <div style="font-size:10px;color:#7F8C8D;margin-bottom:6px">Schedule a call</div>
+        <button class="btn btn-blue btn-sm" style="font-size:11px;padding:8px 14px;width:100%">Book Time →</button>
+      </div>
+      <div style="flex:1;min-width:140px;background:#fff;border-radius:10px;padding:14px;text-align:center;color:#2C3E50">
+        <div style="font-size:24px">⚡</div>
+        <div style="font-weight:700;font-size:13px;color:#1B4F72;margin:2px 0">Quick Quote Online</div>
+        <div style="font-size:10px;color:#7F8C8D;margin-bottom:6px">Takes ~60 seconds</div>
+        <button class="btn btn-primary btn-sm" style="font-size:11px;padding:8px 14px;width:100%">Start Quote →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOOD CAN show carrier logos — legitimate comparison -->
+  <div style="background:#F8F9FA;padding:10px 16px;text-align:center">
+    <p style="font-size:10px;color:#95A5A6;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px">We compare rates from flood carriers including</p>
+    <div class="carrier-strip">
+      <div class="carrier">NFIP</div><div class="carrier">Neptune</div><div class="carrier">Wright</div><div class="carrier">Palomar</div><div class="carrier">Carrier 5</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="alert-box">
+      <div class="title">⚠️ Did You Know?</div>
+      <p>Just 1 inch of floodwater = $25,000 in damage. 25%+ of claims come from OUTSIDE high-risk zones. Homeowners insurance covers zero flood damage.</p>
+    </div>
+  </div>
+
+  <div class="section section-gray">
+    <h2>Why You Need Flood Insurance</h2>
+    <p class="sub">Even if you're not in a "flood zone"</p>
+    <div class="cards">
+      <div class="card"><div class="ic">🏠❌</div><h3>Homeowners Won't Cover It</h3><p>Excluded from every standard policy.</p></div>
+      <div class="card"><div class="ic">📈</div><h3>Risk Is Increasing</h3><p>Heavier rainfall, more flooding in WI.</p></div>
+      <div class="card"><div class="ic">💰</div><h3>More Affordable Than You Think</h3><p>Average WI flood: $500-$900/year.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Common Questions</h2>
+    <div class="faq" style="margin-top:10px">
+      <div class="faq-item"><div class="q">Does homeowners cover flooding?</div><div class="a">No. A separate flood policy is required.</div></div>
+      <div class="faq-item"><div class="q">How much does it cost in Wisconsin?</div><div class="a">Typically $500-$900/year depending on location.</div></div>
+      <div class="faq-item"><div class="q">NFIP vs private flood insurance?</div><div class="a">NFIP is the federal program. Private carriers may offer higher limits and lower rates. We compare both for you.</div></div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#154360,#2980B9);color:#fff;padding:24px 16px;text-align:center">
+    <h2 style="color:#fff;font-size:18px;margin-bottom:6px">Protect Your Wisconsin Home</h2>
+    <p style="font-size:12px;opacity:0.85;margin-bottom:12px">Free quote. No obligation. No spam.</p>
+    <button class="btn btn-blue" style="font-size:14px;padding:12px 24px;margin-bottom:6px">Schedule a Call with a Flood Expert →</button>
+    <br><button class="btn btn-sm" style="background:transparent;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.3);padding:8px 14px;font-size:11px;border-radius:6px">Or get a quick online quote →</button>
+  </div>
+
+  <div class="trust-row" style="background:#F8F9FA"><span>🏛️ NFIP + Private</span><span>🔒 Encrypted</span><span>📋 Licensed in WI</span><span>🚫 No Spam</span></div>
+  <div class="q-footer"><div class="legal">WisconsinFloodQuote.com connects property owners with licensed flood insurance agents. We compare rates from the National Flood Insurance Program (NFIP) and private flood carriers through our brokerage department. Info never sold. © 2026. <a href="#" style="color:#95A5A6">Privacy</a> · <a href="#" style="color:#95A5A6">Terms</a></div></div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+let step=1, path='online';
+const stepsOnline=['s1','s2','s3','s4','s5','s6','s7'];
+const stepsConcierge=['s1','s2','sCA','sCB','sCC'];
+function getSteps(){return path==='concierge'?stepsConcierge:stepsOnline;}
+function getTotal(){return getSteps().length;}
+function updateUI(){
+  const ss=getSteps(),t=getTotal();
+  document.querySelectorAll('.step-content').forEach(s=>s.classList.add('hidden'));
+  const id=ss[step-1];if(id)document.getElementById(id).classList.remove('hidden');
+  document.getElementById('step-label').textContent='Step '+step+' of '+t;
+  const pct=Math.round((step/t)*100);
+  document.getElementById('step-pct').textContent=pct+'%';
+  document.getElementById('pf').style.width=pct+'%';
+  let b='';const isLast=step===t,isPath=step===2;
+  if(step>1&&!isLast&&!isPath)b+='<button class="btn btn-outline" onclick="prevStep()">← Back</button>';
+  if(!isLast&&!isPath)b+='<button class="btn btn-primary" style="flex:2" onclick="nextStep()">'+(step===t-1?(path==='online'?'Submit My Quote →':'Book My Appointment →'):'Continue →')+'</button>';
+  if(isLast)b+='<button class="btn btn-outline btn-full" onclick="resetForm()">↻ Start Over (Demo)</button>';
+  document.getElementById('nav-buttons').innerHTML=b;
+}
+function nextStep(){if(step<getTotal()){step++;updateUI();window.scrollTo({top:0,behavior:'smooth'});}}
+function prevStep(){if(step>1){step--;updateUI();window.scrollTo({top:0,behavior:'smooth'});}}
+function resetForm(){step=1;path='online';updateUI();window.scrollTo({top:0,behavior:'smooth'});}
+function choosePath(p){path=p;step=3;updateUI();window.scrollTo({top:0,behavior:'smooth'});}
+function pickT(el){el.parentElement.querySelectorAll('div').forEach(d=>{d.style.border='2px solid #DEE2E6';d.style.background='#fff';d.style.fontWeight='400';d.style.color='#2C3E50';});el.style.border='2px solid #2E86C1';el.style.background='rgba(46,134,193,0.06)';el.style.fontWeight='600';el.style.color='#2E86C1';}
+const descs=["therightpriceinsurance.com — Honest messaging, concierge prioritized","Quote form — Both paths, VIN decoder, carry-over fields","wisconsinfloodquote.com — Legitimate multi-carrier comparison (flood only)"];
+function showTab(idx){document.querySelectorAll('.tab').forEac
